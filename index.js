@@ -17,12 +17,11 @@ let computerResult;
   return humanChoice.toLowerCase();
 }*/
 let humanResult;
+let humanScore = 0;
+let computerScore = 0;
+let totalScore = 0;
 
 function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
-  let totalScore = 0;
-
   function playRound(computerChoice, humanChoice) {
     const msg = document.getElementById("message");
     const score = document.getElementById("score");
@@ -53,9 +52,20 @@ function playGame() {
       msg.textContent = "You win";
     }
     score.textContent = `Your score:${humanScore}, Computer score: ${computerScore}`;
+    const finalscore = document.getElementById("final-score");
+    if (humanScore === 5 || computerScore === 5) {
+      if (humanScore === 5) {
+        finalscore.textContent = "Congrats,you win the game!!";
+      } else if (humanScore === computerScore) {
+        finalscore.textContent = "It's a draw game!";
+      } else {
+        finalscore.textContent = "Computer wins the game!";
+      }
+    } else {
+      finalscore.textContent = "play one more round to finish the game!";
+    }
   }
   //humanResult = getHumanChoice();
-
   const btn1 = document.getElementById("btn1");
   btn1.addEventListener("click", () => {
     computerResult = getComputerChoice();
@@ -66,16 +76,28 @@ function playGame() {
     const computerOption = document.getElementById("computer-option");
     computerOption.textContent = `Computer's choice: ${computerResult}`;
   });
+  const btn2 = document.getElementById("btn2");
+  btn2.addEventListener("click", () => {
+    computerResult = getComputerChoice();
+    playRound(computerResult, btn2.value);
+    const humanOption = document.getElementById("human-option");
+    humanOption.textContent = `your choice: ${btn2.value.toLowerCase()}`;
 
-  //playRound(computerResult, humanResult);
+    const computerOption = document.getElementById("computer-option");
+    computerOption.textContent = `Computer's choice: ${computerResult}`;
+  });
+  const btn3 = document.getElementById("btn3");
+  btn3.addEventListener("click", () => {
+    computerResult = getComputerChoice();
+    playRound(computerResult, btn3.value);
+    const humanOption = document.getElementById("human-option");
+    humanOption.textContent = `your choice: ${btn3.value.toLowerCase()}`;
 
-  /*if (humanScore > computerScore) {
-    console.log("Congrats,you win!!");
-  } else if (humanScore === computerScore) {
-    console.log("It's a draw game!");
-  } else {
-    console.log("Computer wins the game!");
-  }*/
+    const computerOption = document.getElementById("computer-option");
+    computerOption.textContent = `Computer's choice: ${computerResult}`;
+  });
 }
+
+//playRound(computerResult, humanResult);
 
 playGame();
